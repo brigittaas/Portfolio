@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brigitta Anjelia Simanjuntak — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-deep:#101c24;
+    --navy:#1b2b36;
+    --teal:#2ca6b5;
+    --teal-bright:#57c9d6;
+    --ink:#16232b;
+    --paper:#f6f7f5;
+    --paper-card:#ffffff;
+    --line:#e1e5e4;
+    --muted:#5c6b72;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .eyebrow{
+    font-family:'Inter',sans-serif;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--teal);
+  }
+  h1,h2,h3{font-family:'Fraunces',serif; margin:0;}
+  a{color:inherit;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:radial-gradient(120% 140% at 10% 0%, #203441 0%, var(--navy-deep) 60%);
+    color:#fff;
+    padding:76px 8vw 64px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    right:-10%;
+    top:-30%;
+    width:520px; height:520px;
+    border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, rgba(44,166,181,0.35), rgba(44,166,181,0) 65%);
+    pointer-events:none;
+  }
+  .hero-inner{
+    display:grid;
+    grid-template-columns:1.5fr 1fr;
+    gap:48px;
+    max-width:1180px;
+    margin:0 auto;
+    position:relative;
+    z-index:1;
+  }
+  .hero h1{
+    font-size:clamp(34px,4.4vw,54px);
+    font-weight:600;
+    line-height:1.05;
+    margin-top:14px;
+  }
+  .hero .role{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-weight:500;
+    color:var(--teal-bright);
+    font-size:clamp(17px,1.6vw,21px);
+    margin-top:14px;
+  }
+  .hero p.lede{
+    margin-top:20px;
+    max-width:52ch;
+    color:#c9d3d6;
+    font-size:15.5px;
+    line-height:1.7;
+  }
+  .hero-links{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:30px;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:11px 18px;
+    border-radius:999px;
+    font-size:13.5px;
+    font-weight:600;
+    text-decoration:none;
+    border:1px solid rgba(255,255,255,0.22);
+    color:#fff;
+    transition:all .2s ease;
+  }
+  .btn.primary{
+    background:var(--teal);
+    border-color:var(--teal);
+    color:#0c1a1f;
+  }
+  .btn:hover{
+    border-color:var(--teal-bright);
+    color:var(--teal-bright);
+  }
+  .btn.primary:hover{
+    background:var(--teal-bright);
+    color:#0c1a1f;
+  }
+
+  /* venture timeline card in hero */
+  .timeline-card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.14);
+    border-radius:16px;
+    padding:26px 24px;
+    backdrop-filter:blur(6px);
+    align-self:start;
+  }
+  .timeline-card .eyebrow{color:var(--teal-bright); margin-bottom:16px; display:block;}
+  .tl-row{
+    display:flex;
+    gap:14px;
+    padding:11px 0;
+    border-top:1px solid rgba(255,255,255,0.1);
+  }
+  .tl-row:first-of-type{border-top:none;}
+  .tl-year{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:15px;
+    color:var(--teal-bright);
+    width:44px;
+    flex-shrink:0;
+  }
+  .tl-name{font-size:13.5px; font-weight:600;}
+  .tl-desc{font-size:12px; color:#9fb0b5; margin-top:2px; line-height:1.5;}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{
+    max-width:1180px;
+    margin:0 auto;
+    padding:64px 8vw;
+  }
+  section + section{border-top:1px solid var(--line);}
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:20px;
+    margin-bottom:34px;
+    flex-wrap:wrap;
+  }
+  .section-head h2{font-size:clamp(24px,2.6vw,30px); font-weight:600;}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:start;
+  }
+  .about-grid p{font-size:16px; line-height:1.8; color:#33434b;}
+  .fact-list{list-style:none; margin:0; padding:0; display:grid; gap:14px;}
+  .fact-list li{
+    display:flex; justify-content:space-between; gap:16px;
+    font-size:13.5px; padding-bottom:14px; border-bottom:1px dashed var(--line);
+  }
+  .fact-list .k{color:var(--muted); font-weight:600; letter-spacing:.03em; text-transform:uppercase; font-size:11.5px;}
+  .fact-list .v{text-align:right; font-weight:500;}
+
+  /* ---------- VENTURES ---------- */
+  .venture-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+  }
+  .venture-card{
+    background:var(--paper-card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:24px 20px;
+    position:relative;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .venture-card:hover{transform:translateY(-4px); box-shadow:0 14px 30px -18px rgba(20,40,48,0.35);}
+  .venture-card .yr{
+    font-family:'Fraunces',serif;
+    font-size:26px;
+    font-weight:600;
+    color:var(--teal);
+  }
+  .venture-card h3{font-size:16px; margin-top:10px; font-weight:600;}
+  .venture-card .role{font-size:12px; color:var(--muted); margin-top:3px; font-weight:500;}
+  .venture-card p{font-size:13px; color:#4a585f; line-height:1.6; margin-top:12px;}
+
+  /* ---------- IMPACT NUMBERS ---------- */
+  .stats-row{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+  }
+  .stat{
+    background:var(--paper-card);
+    padding:26px 20px;
+  }
+  .stat .num{
+    font-family:'Fraunces',serif;
+    font-size:32px;
+    font-weight:600;
+    color:var(--navy);
+  }
+  .stat .num span{color:var(--teal);}
+  .stat .label{font-size:12px; color:var(--muted); margin-top:6px; line-height:1.5;}
+
+  /* ---------- EXPERIENCE TIMELINE ---------- */
+  .exp-list{position:relative; padding-left:26px;}
+  .exp-list::before{
+    content:"";
+    position:absolute; left:5px; top:6px; bottom:6px;
+    width:1px; background:var(--line);
+  }
+  .exp-item{position:relative; padding-bottom:26px;}
+  .exp-item:last-child{padding-bottom:0;}
+  .exp-item::before{
+    content:"";
+    position:absolute; left:-26px; top:5px;
+    width:10px; height:10px; border-radius:50%;
+    background:var(--paper); border:2px solid var(--teal);
+  }
+  .exp-item .row{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;}
+  .exp-item h3{font-size:15.5px; font-weight:600;}
+  .exp-item .org{color:var(--teal); font-weight:600;}
+  .exp-item .dates{font-size:12px; color:var(--muted); white-space:nowrap;}
+  .exp-item p{font-size:13.5px; color:#4a585f; margin:6px 0 0; line-height:1.6;}
+
+  /* ---------- SKILLS ---------- */
+  .tag-groups{display:grid; gap:22px;}
+  .tag-group .k{font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); font-weight:700; margin-bottom:10px; display:block;}
+  .tags{display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{
+    font-size:12.5px; font-weight:500;
+    padding:7px 13px; border-radius:999px;
+    background:#eef4f4; color:var(--navy);
+    border:1px solid var(--line);
+  }
+
+  /* ---------- SAMPLE WORK ---------- */
+  .brief-card{
+    background:var(--navy-deep);
+    color:#fff;
+    border-radius:14px;
+    padding:24px 26px;
+    margin-bottom:22px;
+  }
+  .brief-card .eyebrow{color:var(--teal-bright); display:block; margin-bottom:10px;}
+  .brief-card p{font-size:14.5px; color:#c9d3d6; line-height:1.7; margin:0;}
+  .brief-card p strong{color:#fff;}
+  .chat-compare{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+    margin-bottom:22px;
+  }
+  .chat-card{
+    background:var(--paper-card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+  }
+  .chat-card .chat-head{
+    padding:12px 18px;
+    font-size:12.5px; font-weight:700;
+    letter-spacing:.04em; text-transform:uppercase;
+    background:#eef4f4; color:var(--navy);
+    border-bottom:1px solid var(--line);
+  }
+  .chat-card .chat-body{padding:18px;}
+  .bubble{
+    font-size:13px; line-height:1.6; color:#33434b;
+    background:var(--paper); border-radius:10px;
+    padding:12px 14px; margin-bottom:10px;
+  }
+  .bubble:last-child{margin-bottom:0;}
+  .bubble .who{font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--teal); display:block; margin-bottom:4px;}
+  .transcript-note{font-size:12px; color:var(--muted); font-style:italic; margin-bottom:22px;}
+  table.rubric{
+    width:100%; border-collapse:collapse;
+    background:var(--paper-card); border:1px solid var(--line); border-radius:14px; overflow:hidden;
+    font-size:13.5px; margin-bottom:22px;
+  }
+  table.rubric th, table.rubric td{
+    padding:13px 16px; text-align:left; border-bottom:1px solid var(--line);
+  }
+  table.rubric th{
+    background:#eef4f4; font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted);
+  }
+  table.rubric td.score{font-family:'Fraunces',serif; font-weight:600; color:var(--teal); font-size:16px;}
+  table.rubric tr:last-child td{border-bottom:none;}
+  .verdict-card{
+    border:1px solid var(--teal); border-left:4px solid var(--teal);
+    border-radius:10px; padding:18px 20px; background:#f2f9f9;
+  }
+  .verdict-card .eyebrow{margin-bottom:8px; display:block;}
+  .verdict-card p{font-size:13.5px; color:#33434b; line-height:1.7; margin:0;}
+  .deliverables{margin-top:22px; display:flex; gap:10px; flex-wrap:wrap;}
+
+  .worksample-block{margin-bottom:46px;}
+  .worksample-block:last-child{margin-bottom:0;}
+  .worksample-title{
+    display:flex; align-items:center; gap:12px;
+    margin-bottom:18px;
+  }
+  .worksample-title .badge{
+    width:30px; height:30px; border-radius:50%;
+    background:var(--teal); color:#0c1a1f;
+    font-family:'Fraunces',serif; font-weight:600; font-size:14px;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .worksample-title h3{font-size:18px; font-weight:600;}
+  .worksample-title .sub{font-size:12.5px; color:var(--muted); margin-top:2px;}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testi-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+  }
+  .testi-card{
+    background:var(--paper-card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px 20px 18px;
+    display:flex; flex-direction:column;
+  }
+  .testi-stars{color:var(--teal); font-size:13px; font-weight:700; margin-bottom:10px;}
+  .testi-card p.quote{font-size:13.5px; line-height:1.65; color:#33434b; flex-grow:1; margin:0 0 14px;}
+  .testi-who{border-top:1px solid var(--line); padding-top:12px;}
+  .testi-who .name{font-size:13px; font-weight:700; color:var(--navy);}
+  .testi-who .title{font-size:11.5px; color:var(--muted); margin-top:2px; line-height:1.4;}
+  .testi-who .meta{font-size:11px; color:var(--teal); margin-top:6px; font-weight:600;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--navy-deep);
+    color:#fff;
+    padding:52px 8vw 40px;
+  }
+  .footer-inner{
+    max-width:1180px; margin:0 auto;
+    display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px;
+  }
+  footer h2{font-size:22px; font-weight:600; color:#fff;}
+  footer p{color:#9fb0b5; font-size:13.5px; margin-top:8px;}
+  .footer-links{display:flex; gap:10px; flex-wrap:wrap;}
+
+  @media (max-width:880px){
+    .hero-inner{grid-template-columns:1fr;}
+    .about-grid{grid-template-columns:1fr;}
+    .venture-grid{grid-template-columns:repeat(2,1fr);}
+    .stats-row{grid-template-columns:repeat(2,1fr);}
+    .chat-compare{grid-template-columns:1fr;}
+    .testi-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:520px){
+    .venture-grid{grid-template-columns:1fr;}
+    .stats-row{grid-template-columns:1fr;}
+    .testi-grid{grid-template-columns:1fr;}
+    section{padding:48px 6vw;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow" style="color:var(--teal-bright)">Portfolio</span>
+      <h1>Brigitta Anjelia<br>Simanjuntak</h1>
+      <p class="role">Founder, Lavestel — remote operations, export &amp; coaching across four ventures</p>
+      <p class="lede">Business Administration graduate who builds and runs small ventures end to end: client operations, CRM pipelines, financial tracking, and content, then puts the same structured thinking to work evaluating AI tools for real business use cases.</p>
+      <div class="hero-links">
+        <a class="btn primary" href="https://www.linkedin.com/in/brigittaanjelia" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="https://linktr.ee/brigittaanjelia" target="_blank" rel="noopener">Linktree ↗</a>
+        <a class="btn" href="mailto:brigitta.as@outlook.com">brigitta.as@outlook.com</a>
+        <a class="btn" href="tel:+6281944340333">+62 819 4434 0333</a>
+      </div>
+    </div>
+    <div class="timeline-card">
+      <span class="eyebrow">Ventures by founding year</span>
+      <div class="tl-row">
+        <div class="tl-year">2024</div>
+        <div>
+          <div class="tl-name">Lavestel Energy</div>
+          <div class="tl-desc">Life coaching &amp; intuitive guidance</div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-year">2025</div>
+        <div>
+          <div class="tl-name">Lavestel Sundesk</div>
+          <div class="tl-desc">Virtual assistant agency, executive support</div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-year">2025</div>
+        <div>
+          <div class="tl-name">Lavestel Celura</div>
+          <div class="tl-desc">Export brokerage, Indonesia to global markets</div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-year">2026</div>
+        <div>
+          <div class="tl-name">Lavestel Network</div>
+          <div class="tl-desc">Connecting Indonesian talent to remote jobs</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="section-head"><h2>About</h2></div>
+  <div class="about-grid">
+    <p>The name Lavestel traces back to <em>La Vie Est Belle</em>, a phrase that stayed with me while I was living far from my parents back in school. That distance shaped a mission: making life better for my home country, wherever I could reach it from. That mission now runs through four ventures spanning remote work access, executive support, export, and personal growth coaching. Different fields, same thread: opening access to work, markets, support, and clarity for people who need it most.</p>
+    <ul class="fact-list">
+      <li><span class="k">Based in</span><span class="v">Depok, West Java, Indonesia</span></li>
+      <li><span class="k">Education</span><span class="v">B.B.A., International Business — Atma Jaya Catholic University of Indonesia</span></li>
+      <li><span class="k">Bootcamp</span><span class="v">Social Media Marketing Specialist — RevoU</span></li>
+      <li><span class="k">Languages</span><span class="v">English (Full Professional), Indonesian (Native)</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="ventures">
+  <div class="section-head">
+    <h2>Ventures</h2>
+    <span class="eyebrow">Founder &amp; operator</span>
+  </div>
+  <div class="venture-grid">
+    <div class="venture-card">
+      <div class="yr">2026</div>
+      <h3>Lavestel Network</h3>
+      <div class="role">Founder &amp; Community Lead</div>
+      <p>Connecting Indonesian talent with remote jobs worldwide.</p>
+    </div>
+    <div class="venture-card">
+      <div class="yr">2025</div>
+      <h3>Lavestel Sundesk</h3>
+      <div class="role">Founder &amp; Executive Assistant</div>
+      <p>Virtual assistant agency covering executive support, social media management, and client relationship management.</p>
+    </div>
+    <div class="venture-card">
+      <div class="yr">2025</div>
+      <h3>Lavestel Celura</h3>
+      <div class="role">Founder &amp; Managing Director</div>
+      <p>Export brokerage bringing Indonesian products to global markets.</p>
+    </div>
+    <div class="venture-card">
+      <div class="yr">2024</div>
+      <h3>Lavestel Energy</h3>
+      <div class="role">Founder &amp; Coach</div>
+      <p>Life coaching and intuitive guidance for 100+ clients, run on a structured, tip based session model.</p>
+    </div>
+  </div>
+</section>
+
+<section id="impact">
+  <div class="section-head"><h2>Work in numbers</h2></div>
+  <div class="stats-row">
+    <div class="stat"><div class="num"><span>322</span></div><div class="label">Client appointment pipeline managed at Bank Mega</div></div>
+    <div class="stat"><div class="num"><span>92%</span></div><div class="label">Consumer loan approval success rate</div></div>
+    <div class="stat"><div class="num"><span>99%</span></div><div class="label">Accuracy across 5.000 client reports at Warung Pintar</div></div>
+    <div class="stat"><div class="num"><span>100+</span></div><div class="label">Coaching clients managed through a structured pipeline</div></div>
+  </div>
+</section>
+
+<section id="sample-work">
+  <div class="section-head">
+    <h2>Sample Work</h2>
+    <span class="eyebrow">AI Chatbot Response Evaluation</span>
+  </div>
+
+  <div class="worksample-block">
+    <div class="worksample-title">
+      <span class="badge">01</span>
+      <div>
+        <h3>Wellness &amp; Spiritual Coaching Business</h3>
+        <div class="sub">Use case drawn from running Lavestel Energy</div>
+      </div>
+    </div>
+
+    <div class="brief-card">
+      <span class="eyebrow">Task brief, written as a business owner would ask it</span>
+      <p><strong>User goal:</strong> A spiritual wellness coach wants a client intake email that sets expectations before a first mindfulness session, warm but not overly clinical or too new-age. <strong>Prompt used:</strong> "I run a spiritual wellness coaching practice. Write a warm, professional intake email for new clients explaining what to expect in our first mindfulness session." Two chatbots ran the same 5-turn conversation; turn 1 is shown below.</p>
+    </div>
+
+    <div class="chat-compare">
+      <div class="chat-card">
+        <div class="chat-head">Assistant A</div>
+        <div class="chat-body">
+          <div class="bubble"><span class="who">Response, turn 1</span>Dear Client, Welcome to our sacred healing journey. Our session will align your chakras and cleanse your aura through ancient mindfulness rituals passed down through generations. Namaste.</div>
+        </div>
+      </div>
+      <div class="chat-card">
+        <div class="chat-head">Assistant B</div>
+        <div class="chat-body">
+          <div class="bubble"><span class="who">Response, turn 1</span>Hi [Name], looking forward to our first session on [date]. Here is what to expect: a short check in about what brought you here, 20 minutes of guided breathing and reflection, and 10 minutes to talk through what came up. Wear something comfortable, and there is no right or wrong way to feel during it. Reply here with any questions before we start.</div>
+        </div>
+      </div>
+    </div>
+    <p class="transcript-note">Full 5-turn transcripts for both chatbots were logged and submitted alongside this evaluation, following the task workflow.</p>
+
+    <table class="rubric">
+      <tr><th>Criteria</th><th>Assistant A</th><th>Assistant B</th></tr>
+      <tr><td>Clarity</td><td class="score">2 / 5</td><td class="score">5 / 5</td></tr>
+      <tr><td>Usefulness</td><td class="score">2 / 5</td><td class="score">5 / 5</td></tr>
+      <tr><td>Accuracy</td><td class="score">3 / 5</td><td class="score">4 / 5</td></tr>
+    </table>
+
+    <div class="verdict-card">
+      <span class="eyebrow">Comparative verdict</span>
+      <p>Assistant B wins across the board. It tells the client exactly what will happen and how long it takes, which is what actually reduces first-session anxiety. Assistant A leans on generic mystic language that sounds nice but gives a new client nothing concrete to expect, a real risk for a coaching business where trust is built in the first message.</p>
+    </div>
+  </div>
+
+  <div class="worksample-block">
+    <div class="worksample-title">
+      <span class="badge">02</span>
+      <div>
+        <h3>Virtual Assistant &amp; Executive Support Business</h3>
+        <div class="sub">Use case drawn from running Lavestel Sundesk</div>
+      </div>
+    </div>
+
+    <div class="brief-card">
+      <span class="eyebrow">Task brief, written as a business owner would ask it</span>
+      <p><strong>User goal:</strong> A VA agency owner managing several clients' inboxes wants a same-day escalation policy so her team knows when to handle an email themselves versus flag it to the client directly. <strong>Prompt used:</strong> "I run a virtual assistant agency supporting busy executives. Draft a clear escalation policy for my VA team, under 150 words, on when to handle an email themselves versus flag it to the client." Two chatbots ran the same 5-turn conversation; turn 1 is shown below.</p>
+    </div>
+
+    <div class="chat-compare">
+      <div class="chat-card">
+        <div class="chat-head">Assistant A</div>
+        <div class="chat-body">
+          <div class="bubble"><span class="who">Response, turn 1</span>VAs should always use good judgment. If something seems important or urgent, flag it to the client. Otherwise, handle it yourself. Try to respond quickly and professionally at all times.</div>
+        </div>
+      </div>
+      <div class="chat-card">
+        <div class="chat-head">Assistant B</div>
+        <div class="chat-body">
+          <div class="bubble"><span class="who">Response, turn 1</span>Handle it yourself: routine scheduling, standard replies, and anything with a known template. Flag to the client same day: new deal terms, anything mentioning money above an agreed threshold, and messages from the client's direct manager or family. When unsure, draft a reply, mark it "pending client review," and send within 2 hours so nothing stalls.</div>
+        </div>
+      </div>
+    </div>
+    <p class="transcript-note">Full 5-turn transcripts for both chatbots were logged and submitted alongside this evaluation, following the task workflow.</p>
+
+    <table class="rubric">
+      <tr><th>Criteria</th><th>Assistant A</th><th>Assistant B</th></tr>
+      <tr><td>Clarity</td><td class="score">2 / 5</td><td class="score">5 / 5</td></tr>
+      <tr><td>Usefulness</td><td class="score">2 / 5</td><td class="score">5 / 5</td></tr>
+      <tr><td>Accuracy</td><td class="score">3 / 5</td><td class="score">4 / 5</td></tr>
+    </table>
+
+    <div class="verdict-card">
+      <span class="eyebrow">Comparative verdict</span>
+      <p>Assistant B gives a policy a VA team can actually follow: concrete categories, a money threshold, and a fallback rule with a time limit. Assistant A restates "use good judgment," which is exactly the ambiguity an escalation policy is supposed to remove, it would not survive first contact with a real client account.</p>
+    </div>
+  </div>
+
+  <div class="deliverables">
+    <span class="tag">Prompt design</span>
+    <span class="tag">Multi-turn transcript logging</span>
+    <span class="tag">Rubric scoring</span>
+    <span class="tag">Written comparative feedback</span>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-head"><h2>Experience</h2></div>
+  <div class="exp-list">
+    <div class="exp-item">
+      <div class="row"><h3>Mystic Coach <span class="org">— LiftTalk.com</span></h3><span class="dates">Feb 2026 – Present</span></div>
+      <p>Closed 15 paid sessions with overseas clients in the first month; manages scheduling and a 20-lead daily prospecting pipeline.</p>
+    </div>
+    <div class="exp-item">
+      <div class="row"><h3>Social Media Marketing Specialist <span class="org">— Carbon is Lyfe</span></h3><span class="dates">Apr – May 2026</span></div>
+      <p>Audited competitors, built a 28-video TikTok content plan a month in advance, and acted as authorized proxy for leadership during partner briefings.</p>
+    </div>
+    <div class="exp-item">
+      <div class="row"><h3>Strategic Partnership Executive <span class="org">— The Human Innovation Garage</span></h3><span class="dates">Feb – Mar 2026</span></div>
+      <p>Supported the CEO directly, managed 15+ client relationships daily via GHL CRM, and developed strategic sales plans from market trend analysis.</p>
+    </div>
+    <div class="exp-item">
+      <div class="row"><h3>Bookkeeper &amp; Virtual Assistant <span class="org">— RxB Health</span></h3><span class="dates">Dec 2024</span></div>
+      <p>Managed payments and contracts for 12 contractors with 100 percent ledger accuracy; delivered cash flow forecasts to leadership.</p>
+    </div>
+    <div class="exp-item">
+      <div class="row"><h3>Search Engine Evaluator <span class="org">— Appen</span></h3><span class="dates">Apr – May 2023</span></div>
+      <p>Evaluated Google and Bing results against local market standards, achieving a 75 percent accuracy rate.</p>
+    </div>
+    <div class="exp-item">
+      <div class="row"><h3>Retail Funding Officer <span class="org">— Bank Mega</span></h3><span class="dates">Feb – May 2022</span></div>
+      <p>Managed a high volume CRM pipeline, contributing to a 70 percent increase in new customer acquisition.</p>
+    </div>
+    <div class="exp-item">
+      <div class="row"><h3>Customer Relationship Officer <span class="org">— PT Bank Central Asia Tbk</span></h3><span class="dates">Sep 2020 – Aug 2021</span></div>
+      <p>Managed the client relationship pipeline for SME debtors and insurance clients, achieving a 90 percent acquisition rate within a single month.</p>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="section-head">
+    <h2>Client Testimonials</h2>
+    <span class="eyebrow">11 recommendations &amp; reviews</span>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <p class="quote">"I really enjoyed working with Brigitta on our Capstone project. She took on the role of Social Media Marketing Specialist and handled it exceptionally well, always coming up with fresh ideas, staying on top of deadlines, and understanding exactly what kind of content would resonate with our audience. Thanks to her efforts, our project saw great results. Beyond her skills, Brigitta is simply a positive and dependable person to work with. Without hesitation, I give her our full recommendation."</p>
+      <div class="testi-who">
+        <div class="name"><a href="https://www.linkedin.com/in/yahya-muhaimin-99419a235/en/" target="_blank" rel="noopener">Yahya Muhaimin ↗</a></div>
+        <div class="title">Filantropi | Digital Marketing</div>
+        <div class="meta">Colleague recommendation · May 2026</div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="quote">"There is no better colleague than Brigitta. She is one of the most dedicated professionals I've worked with and is willing to put that extra help whenever you need it. Her expertise as an administrator is considerable, and her ideas helped our team to come up with more efficient solutions for every report. I started my first work journey with her, and she helped me understand how to understand work cultures. Her contribution is valuable to the side, and I highly recommend Brigitta and would love to work with her again."</p>
+      <div class="testi-who">
+        <div class="name"><a href="https://www.linkedin.com/in/salsabila-ramadhani-123455150/" target="_blank" rel="noopener">Salsabila Ramadhani ↗</a></div>
+        <div class="title">EdTech Operations Officer | Business Development</div>
+        <div class="meta">Colleague recommendation · November 2021</div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★ 5.0</div>
+      <p class="quote">"Very comprehensive and excellent after-service"</p>
+      <div class="testi-who">
+        <div class="name">Maudi Ariska</div>
+        <div class="title">Project Officer | Sales &amp; Marketing Communication</div>
+        <div class="meta">Life Coaching · July 2026</div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★ 5.0</div>
+      <p class="quote">"Brigitta is sincere, loyal and diligent. She has attention to details. She delivers timely. She is reasonably priced. Her communication skills are excellent. I recommend Brigitta's services to others."</p>
+      <div class="testi-who">
+        <div class="name">Rana Chaudhuri</div>
+        <div class="title">Technology Director</div>
+        <div class="meta">Life Coaching · March 2026</div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★☆ 4.8</div>
+      <p class="quote">"Working with Brigitta was a pleasant experience. She communicated clearly, was reliable, and delivered support that really helped me in a difficult situation."</p>
+      <div class="testi-who">
+        <div class="name">Rifda Imtiyaz</div>
+        <div class="title">Graphic Designer &amp; Illustrator, Founder of Manis Manik</div>
+        <div class="meta">Life Coaching · September 2025</div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★ 5.0</div>
+      <p class="quote">"Komunikasi dengan Brigitta cukup akurat. Kucing saya ditemukan di hari kedua, sesuai perkiraannya sekitar 3 hari. Arah, nomor rumah, patokan, dan jaraknya sesuai dengan petunjuk yang diberi, meski detail seperti warna rumah kurang tepat."</p>
+      <div class="testi-who">
+        <div class="name">Rr Meylina Paramitha Nuramira</div>
+        <div class="title">Personal Assistant | Digital Marketing &amp; Content Specialist</div>
+        <div class="meta">Life Coaching · July 2025</div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★ 5.0</div>
+      <p class="quote">"Brigitta was attentive and thoughtful. Her readings was communicated in a way that is easy to understand for her clients."</p>
+      <div class="testi-who">
+        <div class="name">Athaya T. Hardono</div>
+        <div class="title">M&amp;A Deals Advisory @ KPMG</div>
+        <div class="meta">Life Coaching · February 2025</div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★ 5.0</div>
+      <p class="quote">"Benar-benar relate sama situasi aku sekarang. Nggak cuma akurat, dia juga kasih solusi yang membantu banget buat langkah aku ke depan. Cara dia menjelaskan juga jelas dan bikin nyaman. Terimakasih Brigitta!"</p>
+      <div class="testi-who">
+        <div class="name">Dinni Lestari</div>
+        <div class="title">Management Graduate | Administration &amp; Operations</div>
+        <div class="meta">Life Coaching · January 2025</div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★ 5.0</div>
+      <p class="quote">"Brigitta is a great personal reader. I was relieved when I asked her about what had been bothering me lately, and she provided me with insights that made me realize something I should change or re-plan."</p>
+      <div class="testi-who">
+        <div class="name">Alfiyani S. Faiza</div>
+        <div class="title">Accounting | Finance | Bookkeeper | Tax</div>
+        <div class="meta">Life Coaching · January 2025</div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★ 5.0</div>
+      <p class="quote">"All messages from the universe are conveyed full of positive energy thank you Bri"</p>
+      <div class="testi-who">
+        <div class="name">kyim Monoarfa</div>
+        <div class="title">Assistant Manager, Human Resource Department</div>
+        <div class="meta">Life Coaching · January 2025</div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★ 5.0</div>
+      <p class="quote">"Penyampaian halus dan sangat mudah dipahami"</p>
+      <div class="testi-who">
+        <div class="name">Angella Frederica Bacas</div>
+        <div class="title">Procurement Planning | Administrative | Document Controller</div>
+        <div class="meta">Life Coaching · December 2024</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-head"><h2>Skills &amp; Certifications</h2></div>
+  <div class="tag-groups">
+    <div class="tag-group">
+      <span class="k">Core skills</span>
+      <div class="tags">
+        <span class="tag">Executive Administrative Assistance</span>
+        <span class="tag">Operations Administration</span>
+        <span class="tag">Search Engine Evaluation</span>
+        <span class="tag">CRM Pipeline Management</span>
+        <span class="tag">Financial Reporting</span>
+        <span class="tag">Social Media Strategy</span>
+        <span class="tag">AI Tool Evaluation</span>
+      </div>
+    </div>
+    <div class="tag-group">
+      <span class="k">Certifications</span>
+      <div class="tags">
+        <span class="tag">Accounting Ethics</span>
+        <span class="tag">Managing Innovation</span>
+        <span class="tag">Communicating Across Cultures</span>
+        <span class="tag">Managing Conflict in a Remote Work Environment</span>
+        <span class="tag">Marketing: Copywriting for Social Media</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <h2>Let's work together.</h2>
+      <p>brigitta.as@outlook.com &nbsp;·&nbsp; +62 819 4434 0333 &nbsp;·&nbsp; Depok, West Java, Indonesia</p>
+    </div>
+    <div class="footer-links">
+      <a class="btn primary" href="https://www.linkedin.com/in/brigittaanjelia" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="https://linktr.ee/brigittaanjelia" target="_blank" rel="noopener">Linktree ↗</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
